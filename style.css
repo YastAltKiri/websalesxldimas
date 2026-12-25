@@ -1,0 +1,537 @@
+/* Warna dan ukuran dasar */
+:root {
+  --biru: #0a2a9b;
+  --biru-tua: #061a5e;
+  --kuning: #ffe900;
+  --hijau: #0fc48c;
+  --langit: #e4ebff;
+  --tinta: #14204a;
+  --tepi: clamp(1.25rem, 5vw, 4rem);
+}
+
+/* Dasar */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font:
+    400 1.0625rem/1.6 "Plus Jakarta Sans",
+    system-ui,
+    sans-serif;
+  word-spacing: 0.05em;
+  color: var(--tinta);
+  background: #fff;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+  font-weight: 800;
+  color: var(--biru);
+}
+:focus-visible {
+  outline: 3px solid var(--hijau);
+  outline-offset: 3px;
+}
+
+/* Wadah bagian */
+.wadah {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 6vw, 5rem) var(--tepi);
+}
+.pengantar {
+  margin-top: 0.75rem;
+  max-width: 38rem;
+}
+
+/* Tombol */
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.5rem;
+  border-radius: 0.9rem;
+  border: 2px solid var(--kuning);
+  background: var(--kuning);
+  color: var(--biru-tua);
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+.btn.garis {
+  background: transparent;
+  border-color: #fff;
+  color: #fff;
+}
+.btn.biru {
+  background: var(--biru);
+  border-color: var(--biru);
+  color: #fff;
+}
+@media (hover: hover) {
+  .btn:hover,
+  .btn.garis:hover {
+    background: #fff;
+    color: var(--biru-tua);
+  }
+  .btn.biru:hover {
+    background: var(--biru-tua);
+    color: #fff;
+  }
+  .penutup .btn:hover {
+    border-color: var(--biru-tua);
+  }
+}
+
+/* Header */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 3vw, 2rem);
+  height: 4rem;
+  padding: 0 max(var(--tepi), calc(50vw - 40rem + var(--tepi)));
+  background: #fff;
+}
+.logo {
+  padding: 0.4rem 0;
+}
+.logo img {
+  width: clamp(6.25rem, 28vw, 8.5rem);
+}
+.bar nav {
+  display: flex;
+  gap: clamp(0.9rem, 3vw, 2rem);
+  margin-left: auto;
+}
+.bar nav a {
+  padding: 0.65rem 0;
+  color: var(--biru);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.bar nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.bar .btn {
+  padding: 0.6rem 1.1rem;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: calc(100vh - 4rem);
+  min-height: calc(100svh - 4rem);
+  background: var(--biru-tua);
+  color: #fff;
+  overflow: hidden;
+}
+.hero video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--biru-tua) 25%,
+    rgb(6 26 94 / 0.88) 50%,
+    transparent 70%
+  );
+}
+.hero-isi {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 14rem var(--tepi) 2.5rem;
+}
+.hero h1 {
+  max-width: 12ch;
+  font-size: clamp(2.5rem, 6.2vw, 5.5rem);
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+}
+.hero p {
+  margin-top: 1.1rem;
+  max-width: 27rem;
+  font-size: 1.15rem;
+}
+.aksi {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 1.6rem;
+}
+.aksi .btn {
+  padding-inline: 1rem;
+}
+.aksi .btn:first-child {
+  grid-column: 1 / -1;
+}
+.jeda {
+  position: absolute;
+  z-index: 1;
+  right: var(--tepi);
+  top: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(6 26 94 / 0.75);
+  color: #fff;
+  cursor: pointer;
+}
+.ikon-putar,
+.berhenti .ikon-jeda {
+  display: none;
+}
+.berhenti .ikon-putar {
+  display: inline;
+}
+
+/* Paket */
+.pilihan {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2.25rem;
+}
+.bulanan,
+.langsung {
+  padding: clamp(1.5rem, 3.2vw, 2.75rem);
+  border-radius: 1.75rem;
+}
+.pilihan h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+.harga strong {
+  display: block;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+.harga small {
+  display: block;
+  font-size: 0.9rem;
+}
+.bulanan {
+  display: flex;
+  flex-direction: column;
+  background: var(--kuning);
+  color: var(--biru-tua);
+}
+.cepat {
+  margin: 0.5rem 0 1.5rem;
+  font-size: clamp(5.5rem, 11vw, 8.5rem);
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--biru);
+}
+.cepat span {
+  display: block;
+  font-size: 0.42em;
+  letter-spacing: -0.03em;
+}
+.bulanan .harga {
+  margin-top: auto;
+}
+.bulanan .btn {
+  margin-top: 1.5rem;
+}
+.langsung {
+  background: var(--biru);
+  color: #fff;
+}
+.langsung > p {
+  margin-top: 0.4rem;
+}
+.baris {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.6rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid rgb(255 255 255 / 0.3);
+}
+.baris h4 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  font-style: italic;
+  color: var(--kuning);
+  white-space: nowrap;
+}
+
+/* Cara kerja */
+.kerja {
+  background: var(--langit);
+}
+.kerja ol {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2.25rem;
+  padding: 0;
+  list-style: none;
+}
+.kerja li {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+.kerja li img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+.kerja li h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--biru);
+}
+.kerja li p {
+  margin-top: 0.35rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Penutup */
+.penutup {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+.penutup img {
+  width: 100%;
+  max-width: 24rem;
+  margin: 0 auto;
+  border-radius: 1.25rem;
+}
+.penutup dl {
+  margin: 1.75rem 0 2rem;
+}
+.penutup dt {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--biru);
+}
+.penutup dd {
+  margin: 0.2rem 0 1.25rem;
+}
+
+/* Pop-up video */
+dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+}
+dialog::backdrop {
+  background: rgb(6 26 94 / 0.92);
+}
+dialog video {
+  display: block;
+  height: min(calc(100vh - 8rem), calc((100vw - 2rem) * 16 / 9));
+  height: min(calc(100dvh - 8rem), calc((100vw - 2rem) * 16 / 9));
+  aspect-ratio: 9 / 16;
+  border-radius: 1rem;
+  background: #000;
+}
+dialog form {
+  margin-top: 1rem;
+  text-align: center;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Footer */
+footer {
+  color: #fff;
+  text-align: center;
+  font-size: 0.95rem;
+}
+.ombak {
+  display: block;
+  width: 100%;
+  height: clamp(4rem, 10vw, 8.5rem);
+}
+footer p {
+  position: relative;
+  margin-top: -2px;
+  padding: 1.5rem var(--tepi) 2.5rem;
+  background: var(--biru-tua);
+}
+
+/* Ponsel */
+@media (max-width: 39.99rem) {
+  .bar nav a {
+    font-size: 0.95rem;
+  }
+  .bar .btn {
+    display: none;
+  } /* "Hubungi sales" sudah ada tepat di hero */
+  .penutup .btn {
+    display: block;
+  }
+}
+
+/* Tablet ke atas */
+@media (min-width: 40rem) {
+  .aksi {
+    display: flex;
+  }
+  .aksi .btn {
+    padding-inline: 1.4rem;
+  }
+  .baris {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .baris h4 {
+    grid-column: 1 / -1;
+  }
+  .kerja ol {
+    grid-template-columns: 1fr 1fr;
+  }
+  .kerja li {
+    display: block;
+  }
+  .kerja li img {
+    aspect-ratio: 4 / 3;
+  }
+  .kerja li div {
+    margin-top: 1rem;
+  }
+  .penutup img {
+    margin: 0 0 0 auto;
+  }
+  .penutup {
+    grid-template-columns: 3fr 2fr;
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+}
+
+/* Tablet: kecepatan di kiri, harga dan tombol di kanan */
+@media (min-width: 40rem) and (max-width: 59.99rem) {
+  .bulanan {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.5rem;
+  }
+  .bulanan h3 {
+    grid-column: 1 / -1;
+  }
+  .cepat {
+    grid-row: 2 / span 2;
+    margin-bottom: 0;
+  }
+  .bulanan .btn {
+    align-self: end;
+  }
+}
+
+/* Desktop */
+@media (min-width: 60rem) {
+  .pilihan {
+    grid-template-columns: 2fr 3fr;
+  }
+  .langsung {
+    display: flex;
+    flex-direction: column;
+  }
+  .baris {
+    flex: 1;
+    grid-template-columns: 8.5rem 1fr 11rem;
+  }
+  .baris h4 {
+    grid-column: auto;
+  }
+  .kerja ol {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Layar lebar dan ponsel mendatar: teks di kiri, video di kanan */
+@media (min-width: 60rem), (min-width: 34rem) and (orientation: landscape) {
+  .hero {
+    align-items: center;
+  }
+  .hero-isi {
+    padding-block: 1.5rem;
+  }
+  .hero video,
+  .hero::after {
+    left: 42%;
+    width: 58%;
+  }
+  .hero video {
+    object-position: 50% 17%;
+  }
+  .hero::after {
+    background: linear-gradient(
+      to right,
+      var(--biru-tua),
+      rgb(6 26 94 / 0.35) 35%,
+      transparent 60%
+    );
+  }
+  .jeda {
+    top: auto;
+    bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.1rem, min(6.2vw, 12vh), 5.5rem);
+  }
+}
+
+/* Kurangi animasi */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

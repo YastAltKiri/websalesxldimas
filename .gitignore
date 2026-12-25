@@ -1,0 +1,19 @@
+# Aset mentah (versi web ada di assets/)
+/mentah/
+
+# Catatan kerja, tidak perlu ikut terbit di situs
+/CLAUDE.md
+
+# OS & editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Lokal & rahasia
+.env
+.env.*
+.claude/settings.local.json
+node_modules/
+*.log
